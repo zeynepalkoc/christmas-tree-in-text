@@ -90,13 +90,48 @@ export class Bauble {
       context.shadowBlur = light * 8;
     }
     if (this.shape !== 'round') {
+      // Each silhouette is made from individual ASCII characters, like the tree itself.
+      const patterns = {
+        star: [
+          '   *   ',
+          '   +   ',
+          '*..*..*',
+          ' +***+ ',
+          '  ***  ',
+          ' +*+*+ ',
+          ' *   * ',
+        ],
+        heart: [
+          ' ** ** ',
+          '*++*++*',
+          '*+++++*',
+          ' *+++* ',
+          '  *+*  ',
+          '   *   ',
+        ],
+        snowflake: [
+          '*  |  *',
+          ' * | * ',
+          '  *|*  ',
+          '--+*+--',
+          '  *|*  ',
+          ' * | * ',
+          '*  |  *',
+        ],
+      };
+      const lines = patterns[this.shape];
+      const spacing = this.radius * 1.8 / 7;
       context.textAlign = 'center';
       context.textBaseline = 'middle';
-      context.font = `bold ${this.radius * 2.1}px Georgia, serif`;
-      context.globalAlpha = reveal;
-      context.fillStyle = ink;
-      const glyph = this.shape === 'star' ? '★' : this.shape === 'heart' ? '♥' : '❄';
-      stamp(glyph, 0, this.length);
+      context.font = `bold ${Math.max(5, spacing * 1.25)}px "Courier New", monospace`;
+      lines.forEach((row, rowIndex) => {
+        [...row].forEach((glyph, column) => {
+          if (glyph === ' ') return;
+          context.fillStyle = light > .13 && (rowIndex + column) % 3 === 0 ? glow : ink;
+          context.globalAlpha = reveal * Math.min(1, .78 + light * .3);
+          stamp(glyph, (column - 3) * spacing, this.length + (rowIndex - (lines.length - 1) / 2) * spacing);
+        });
+      });
       context.restore();
       return;
     }
