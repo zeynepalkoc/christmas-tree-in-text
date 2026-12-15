@@ -1,6 +1,6 @@
 import { foliage, noise, sceneHeight, sceneWidth, smooth, TreeFlow, type Capsule, type Circle } from './flow';
 import { clamp, distanceToSegment, Strand, type Point } from './physics';
-import { blend, css, initialTheme, rgb, ThemeControls, themes, tinselColours, transitionMs, type Accent, type RGB } from './theme';
+import { accentColours, blend, css, initialTheme, rgb, ThemeControls, themes, tinselColours, transitionMs, type Accent, type RGB } from './theme';
 import { Bauble, baubleSizes, type OrnamentShape } from './bauble';
 import { PowerWave, TreeShake, stepShed, type ShedGlyph } from './effects';
 import { bindHandTracking } from './hand-tracking';
@@ -72,7 +72,7 @@ let scene = { x: 0, y: 0, scale: 1, pixelRatio: 1, clientWidth: 1, clientHeight:
 
 let themeChangedAt = -Infinity;
 let themeIndex = initialTheme;
-let fromAccents = themes[initialTheme].accents.map(rgb);
+let fromAccents = accentColours(initialTheme).map(rgb);
 let fromTinsel = tinselColours(initialTheme).map(rgb);
 let fromTree = rgb(themes[initialTheme].tree);
 
@@ -82,7 +82,7 @@ function transitionAmount(now: number) {
 
 function accentInks(now: number) {
   const t = transitionAmount(now);
-  return themes[themeIndex].accents.map((ink, i) => blend(fromAccents[i], rgb(ink), t));
+  return accentColours(themeIndex).map((ink, i) => blend(fromAccents[i], rgb(ink), t));
 }
 
 function tinselInks(now: number) {
@@ -166,7 +166,7 @@ document.querySelector<HTMLButtonElement>('#shake-tool')!.addEventListener('clic
 window.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || helpDialog.open || event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) return;
   if (event.key.toLowerCase() === 'r') replay();
-  if (ready && /^[123]$/.test(event.key)) controls.selectAccent((Number(event.key) - 1) as Accent);
+  if (ready && /^[1-6]$/.test(event.key)) controls.selectAccent((Number(event.key) - 1) as Accent);
   if (ready && event.key.toLowerCase() === 't') controls.toggleTool('tinsel');
   if (ready && event.key.toLowerCase() === 'o') controls.toggleTool('bauble');
   if (ready && event.key.toLowerCase() === 'p') power.toggle(performance.now(), reducedMotion.matches);
@@ -183,7 +183,7 @@ function resize() {
   const recording = document.documentElement.classList.contains('recording');
   const vertical = recording && clientWidth / clientHeight <= .75;
   const headroom = vertical ? Math.min(clientWidth * .38, clientHeight * .205, 188) * 4 / 3 + 53 : 0;
-  const reserved = recording ? 20 : compact ? 67 : 91;
+  const reserved = recording ? 20 : clientWidth < 480 ? 145 : compact ? 67 : 91;
   const scale = Math.min((clientWidth - 10) / 770, (clientHeight - reserved - headroom) / 756);
   const pad = headroom + (clientHeight - reserved - headroom - 756 * scale) * .46;
   scene = {
@@ -426,7 +426,7 @@ function beginDecoration(id: number, position: Point, extra = 0, preferred?: Bau
 
 function beginTool(id: number, point: Point, tool = controls.tool) {
   if (!onTree(point) && !(id < 0 && tool === 'bauble' && nearTree(point, 24))) return false;
-  const accent = id < 0 ? Math.floor(Math.random() * themes[themeIndex].accents.length) as Accent : controls.accentIndex;
+  const accent = id < 0 ? Math.floor(Math.random() * accentColours(themeIndex).length) as Accent : controls.accentIndex;
   if (tool === 'bauble') {
     gesture = { id, kind: 'place', at: point, moved: false, accent };
     return true;
@@ -856,7 +856,7 @@ function drawTinsel(age: number, time: number, now: number, inks: string[], visi
   const painted = new Map<number, Point[]>();
   const drawPath = (points: Point[], accent: Accent, selected = false) => {
     const ink = inks[accent];
-    const glow = inks[(accent + 1) % 3];
+    const glow = inks[(accent + 1) % inks.length];
     ctx.fillStyle = ink;
     ctx.shadowColor = ink;
     const leadDepth = points[0].y;
@@ -948,7 +948,7 @@ function render(now: number, age: number) {
     const spell = magic.light(bauble.center.y, now);
     const selected = highlight === bauble;
     const shapeColours: Record<OrnamentShape, [string, string]> = {
-      round: [accents[bauble.accent], accents[(bauble.accent + 1) % 3]],
+      round: [accents[bauble.accent], accents[(bauble.accent + 1) % accents.length]],
       star: ['#FFD75E', '#FFF3BD'], heart: ['#F55C80', '#FFC7D5'],
       snowflake: ['#F8FDFF', '#A9E6FF'], gift: ['#F75B67', '#FFD976'],
       bell: ['#F5C84E', '#FFF1AA'], candy: ['#F9F4EE', '#F25166'],

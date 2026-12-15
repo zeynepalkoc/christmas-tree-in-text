@@ -1,13 +1,11 @@
 # A Christmas Tree in Text
 
-[Play with the live Christmas tree](https://christmas-tree-in-text.naytmail.chatgpt.site)
-
 An interactive holiday installation built from live text in Canvas 2D. [Pretext](https://github.com/chenglou/pretext) reflows thousands of characters around tinsel and baubles as you move them.
 
 - Draw or reposition tinsel and place ornaments with the bottom toolbar. Choose round, star, heart, snowflake, gift, bell, or candy cane ornaments from the shape selector; each can be moved and removed just like a bauble. The shaped ornaments have their own festive colours; round baubles use the selected palette colour.
 - Shake the tree with the shake button, or drag the branches with no decoration tool selected.
 - Click the star or press **P** to turn on the lights. Press **R** to replay the opening.
-- Switch between six colour themes without losing your decorations.
+- Switch between six colour themes without losing your decorations. Each theme has six coordinated colours for tinsel and round ornaments.
 - Open **How to play** for a quick guide, and use **Save image** to download the tree as a PNG.
 
 ## Hand tracking
@@ -33,4 +31,4 @@ Run `npm run build` to check TypeScript and create the production build in `dist
 
 ## About this version
 
-This version adds an in-app guide and PNG export to the project supplied as “A Christmas Tree in Text”. The original project’s Instagram credit and live link are retained above and in the app. No license file was included in the supplied archive; check the original project’s terms before redistributing it publicly.
+This project was developed from a supplied source archive. No license file was included with that archive; check the original project’s terms before redistributing it publicly.

@@ -7,13 +7,21 @@ export const themes = [
   { name: 'Frozen Lavender', background: '#DAD5F7', tree: '#5141A2', accents: ['#FFFFFF', '#F984BA', '#83B6F5'] },
 ];
 
-export function tinselColours(index: number) {
-  return themes[index].tinsel ?? themes[index].accents;
+// Derive three additional colours from each theme so switching themes updates
+// existing decorations as well as the colour picker.
+function expandPalette(colours: string[]) {
+  const mixHex = (a: string, b: string) => {
+    const mix = blend(rgb(a), rgb(b), .5);
+    return '#' + mix.map(channel => Math.round(channel).toString(16).padStart(2, '0')).join('');
+  };
+  return [...colours, mixHex(colours[0], colours[1]), mixHex(colours[1], colours[2]), mixHex(colours[2], colours[0])];
 }
+export function accentColours(index: number) { return expandPalette(themes[index].accents); }
+export function tinselColours(index: number) { return expandPalette(themes[index].tinsel ?? themes[index].accents); }
 
 export const initialTheme = 4;
 export const transitionMs = 780;
-export type Accent = 0 | 1 | 2;
+export type Accent = 0 | 1 | 2 | 3 | 4 | 5;
 export type Tool = 'tinsel' | 'bauble' | 'shake';
 export type RGB = [number, number, number];
 export type TreeInk = [RGB, RGB, RGB, RGB, RGB, RGB];
@@ -100,7 +108,7 @@ export class ThemeControls {
   }
 
   private updateSwatches() {
-    const colours = this.tool === 'bauble' ? themes[this.themeIndex].accents : tinselColours(this.themeIndex);
+    const colours = this.tool === 'bauble' ? accentColours(this.themeIndex) : tinselColours(this.themeIndex);
     this.colours.forEach((button, i) => button.style.setProperty('--ink', colours[i]));
   }
 
