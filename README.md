@@ -4,7 +4,7 @@
 
 An interactive holiday installation built from live text in Canvas 2D. [Pretext](https://github.com/chenglou/pretext) reflows thousands of characters around tinsel and baubles as you move them.
 
-- Draw or reposition tinsel and place ornaments with the bottom toolbar. Choose round, star, heart, snowflake, gift, bell, or candy cane ornaments from the shape selector; each can be moved and removed just like a bauble.
+- Draw or reposition tinsel and place ornaments with the bottom toolbar. Choose round, star, heart, snowflake, gift, bell, or candy cane ornaments from the shape selector; each can be moved and removed just like a bauble. The shaped ornaments have their own festive colours; round baubles use the selected palette colour.
 - Shake the tree with the shake button, or drag the branches with no decoration tool selected.
 - Click the star or press **P** to turn on the lights. Press **R** to replay the opening.
 - Switch between six colour themes without losing your decorations.
