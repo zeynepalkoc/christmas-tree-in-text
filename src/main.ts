@@ -947,7 +947,14 @@ function render(now: number, age: number) {
     const light = power.sample(bauble.center.y, now);
     const spell = magic.light(bauble.center.y, now);
     const selected = highlight === bauble;
-    bauble.draw(ctx, accents[bauble.accent], selected ? goldLight : accents[(bauble.accent + 1) % 3], reveal,
+    const shapeColours: Record<OrnamentShape, [string, string]> = {
+      round: [accents[bauble.accent], accents[(bauble.accent + 1) % 3]],
+      star: ['#FFD75E', '#FFF3BD'], heart: ['#F55C80', '#FFC7D5'],
+      snowflake: ['#F8FDFF', '#A9E6FF'], gift: ['#F75B67', '#FFD976'],
+      bell: ['#F5C84E', '#FFF1AA'], candy: ['#F9F4EE', '#F25166'],
+    };
+    const [colour, shimmer] = shapeColours[bauble.shape];
+    bauble.draw(ctx, colour, selected ? goldLight : shimmer, reveal,
       Math.min(1, Math.max(light.level * .46 + light.pulse, spell.level * .4 + spell.pulse, selected ? .64 : 0)), treeShift);
   });
   magic.drawSpiral(ctx, now, treeShift, true, lightBackground);
