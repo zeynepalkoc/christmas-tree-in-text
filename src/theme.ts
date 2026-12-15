@@ -1,7 +1,7 @@
 export const themes = [
   { name: 'Midnight Frost', background: '#081A50', tree: '#F0F5FF', accents: ['#779DFF', '#C4F8FF', '#FF91CB'] },
   { name: 'Acid Pink', background: '#F5A9D0', tree: '#73143F', accents: ['#FFEDF6', '#DFFF79', '#F04483'] },
-  { name: 'Night Vision', background: '#000000', tree: '#70ef88', accents: ['#FFFFFF', '#BDBDBD', '#818181'], tinsel: ['#FF474F', '#FFFFFF', '#FFD63C'] },
+  { name: 'Night Vision', background: '#000000', tree: '#70ef88', accents: ['#FF657D', '#FFD65E', '#75D9FF'], tinsel: ['#FF657D', '#FFD65E', '#75D9FF'] },
   { name: 'Cyber Noir', background: '#1B1028', tree: '#C3A5FF', accents: ['#FF6DB9', '#D5FF81', '#FFF0FF'] },
   { name: 'Cherry Snow', background: '#920D32', tree: '#FFF1E8', accents: ['#FF9EBB', '#FFCB83', '#FDFDFD'] },
   { name: 'Frozen Lavender', background: '#DAD5F7', tree: '#5141A2', accents: ['#FFFFFF', '#F984BA', '#83B6F5'] },
