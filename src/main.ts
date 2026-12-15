@@ -1,7 +1,7 @@
 import { foliage, noise, sceneHeight, sceneWidth, smooth, TreeFlow, type Capsule, type Circle } from './flow';
 import { clamp, distanceToSegment, Strand, type Point } from './physics';
 import { blend, css, initialTheme, rgb, ThemeControls, themes, tinselColours, transitionMs, type Accent, type RGB } from './theme';
-import { Bauble, baubleSizes } from './bauble';
+import { Bauble, baubleSizes, type OrnamentShape } from './bauble';
 import { PowerWave, TreeShake, stepShed, type ShedGlyph } from './effects';
 import { bindHandTracking } from './hand-tracking';
 import { TreeMagic, goldLight } from './tree-magic';
@@ -122,6 +122,14 @@ function replay() {
 }
 
 const controls = new ThemeControls(applyTheme, replay);
+let ornamentShape: OrnamentShape = 'round';
+const shapeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#ornament-picker button'));
+shapeButtons.forEach(button => button.addEventListener('click', () => {
+  ornamentShape = button.dataset.shape as OrnamentShape;
+  shapeButtons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+  finishGesture(true);
+  controls.selectTool('bauble');
+}));
 
 // Keep this export separate from the animation canvas: its background is styled in CSS.
 const saveButton = document.querySelector<HTMLButtonElement>('#save-image')!;
@@ -367,7 +375,7 @@ function finishGesture(cancelled: boolean) {
       done.bauble.release(done.impulse);
     }
   } else if (!cancelled && !done.moved) {
-    const bauble = new Bauble(done.at, nextSize, done.accent);
+    const bauble = new Bauble(done.at, nextSize, done.accent, ornamentShape);
     const offsets = done.id < 0 ? [0, 12, 24, 36] : [0];
     const placement = offsets.flatMap(radius => radius === 0 ? [done.at] :
       Array.from({ length: 8 }, (_, i) => {

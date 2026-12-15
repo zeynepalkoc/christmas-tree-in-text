@@ -2,6 +2,8 @@ import { clamp, type Point } from './physics';
 import { noise } from './flow';
 import type { Accent } from './theme';
 
+export type OrnamentShape = 'round' | 'star' | 'heart' | 'snowflake';
+
 export const baubleSizes = [16, 24, 32];
 type Bead = Point & { glyph: string; opacity: number; size: number };
 
@@ -28,7 +30,7 @@ export class Bauble {
   readonly radius: number;
   readonly length: number;
 
-  constructor(center: Point, readonly size: number, readonly accent: Accent) {
+  constructor(center: Point, readonly size: number, readonly accent: Accent, readonly shape: OrnamentShape = 'round') {
     this.radius = baubleSizes[size];
     this.length = this.radius + 11;
     this.pivot = { x: center.x, y: center.y - this.length };
@@ -86,6 +88,17 @@ export class Bauble {
     if (light > .16) {
       context.shadowColor = glow;
       context.shadowBlur = light * 8;
+    }
+    if (this.shape !== 'round') {
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.font = `bold ${this.radius * 2.1}px Georgia, serif`;
+      context.globalAlpha = reveal;
+      context.fillStyle = ink;
+      const glyph = this.shape === 'star' ? '★' : this.shape === 'heart' ? '♥' : '❄';
+      stamp(glyph, 0, this.length);
+      context.restore();
+      return;
     }
     for (const bead of stamps[this.size]) {
       context.fillStyle = light > .13 && bead.opacity > .86 ? glow : ink;
