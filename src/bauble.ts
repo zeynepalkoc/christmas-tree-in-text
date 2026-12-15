@@ -154,7 +154,14 @@ export class Bauble {
       lines.forEach((row, rowIndex) => {
         [...row].forEach((glyph, column) => {
           if (glyph === ' ') return;
-          context.fillStyle = light > .13 && (rowIndex + column) % 3 === 0 ? glow : ink;
+          const stripedCandy = this.shape === 'candy' && (rowIndex + column) % 3 === 0;
+          const giftRibbon = this.shape === 'gift' && (glyph === '|' || glyph === '-' || glyph === '+');
+          context.fillStyle = stripedCandy || giftRibbon || (light > .13 && (rowIndex + column) % 3 === 0) ? glow : ink;
+          // A soft outline keeps pale ornaments readable on light themes.
+          if (this.shape === 'snowflake' || this.shape === 'candy') {
+            context.shadowColor = '#273553';
+            context.shadowBlur = 2;
+          }
           context.globalAlpha = reveal * Math.min(1, .78 + light * .3);
           stamp(glyph, (column - 3) * spacing, this.length + (rowIndex - (lines.length - 1) / 2) * spacing);
         });
