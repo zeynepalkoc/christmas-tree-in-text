@@ -814,7 +814,7 @@ function drawStar(age: number, time: number, now: number, colour: string, spark:
   ctx.shadowBlur = 0;
 }
 
-const flakes = Array.from({ length: 105 }, (_, i) => ({
+const flakes = Array.from({ length: 160 }, (_, i) => ({
   x: noise(i, 15), y: noise(i, 66), speed: 12 + noise(i, 43) * 29,
   phase: noise(i, 7) * 6, size: 6 + noise(i, 92) * 7,
   glyph: i % 11 === 0 ? '✧' : i % 4 === 0 ? '+' : '·',
@@ -823,21 +823,20 @@ const flakes = Array.from({ length: 105 }, (_, i) => ({
 function drawSnow(age: number, time: number, ink: string) {
   const reveal = smooth(2.28, 2.68, age);
   if (reveal <= 0) return;
-  const w = scene.clientWidth / scene.scale;
-  const h = scene.clientHeight / scene.scale;
+  // Snow is painted in viewport coordinates behind the tree and decorations.
+  const w = scene.clientWidth;
+  const h = scene.clientHeight;
+  ctx.save();
+  ctx.setTransform(scene.pixelRatio, 0, 0, scene.pixelRatio, 0, 0);
   ctx.fillStyle = ink;
   flakes.forEach(flake => {
-    const x = (sceneWidth - w) / 2 + flake.x * w + 14 * Math.sin(time * .42 + flake.phase);
+    const x = flake.x * w + 14 * Math.sin(time * .42 + flake.phase);
     const y = (flake.y * h + time * flake.speed) % h;
-    const local = { x: x - treeShift(y), y };
-    if (close(local, starCenter, 94) || foliage(local.x, y) >= 0 ||
-      foliage(local.x, y - 7) >= 0 || foliage(local.x, y + 7) >= 0 ||
-      !clearOfTinsel(local) || !clearOfBaubles(local, 8)) return;
     ctx.font = `${flake.size}px "Courier New", monospace`;
-    ctx.globalAlpha = reveal * (.26 + .39 * (.5 + .5 * Math.sin(flake.phase + time)));
+    ctx.globalAlpha = reveal * (.35 + .38 * (.5 + .5 * Math.sin(flake.phase + time)));
     ctx.fillText(flake.glyph, x, y);
   });
-  ctx.globalAlpha = 1;
+  ctx.restore();
 }
 
 function ribbonPoint(previous: Point, current: Point, next: Point, lane: number): Point {

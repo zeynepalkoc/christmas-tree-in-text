@@ -2,7 +2,7 @@ import { clamp, type Point } from './physics';
 import { noise } from './flow';
 import type { Accent } from './theme';
 
-export type OrnamentShape = 'round' | 'star' | 'heart' | 'snowflake';
+export type OrnamentShape = 'round' | 'star' | 'heart' | 'snowflake' | 'gift' | 'bell' | 'candy';
 
 export const baubleSizes = [16, 24, 32];
 type Bead = Point & { glyph: string; opacity: number; size: number };
@@ -108,6 +108,33 @@ export class Bauble {
           ' *+++* ',
           '  *+*  ',
           '   *   ',
+        ],
+        gift: [
+          '  + +  ',
+          ' + + + ',
+          '*******',
+          '*++|++*',
+          '*--+--*',
+          '*++|++*',
+          '*******',
+        ],
+        bell: [
+          '   *   ',
+          '  +++  ',
+          ' *+++* ',
+          ' *+++* ',
+          '*+++++*',
+          '*******',
+          '   o   ',
+        ],
+        candy: [
+          '  **** ',
+          ' *+  +*',
+          ' *   +*',
+          '     *+',
+          '     +*',
+          '     *+',
+          '     +*',
         ],
         snowflake: [
           '*  |  *',

@@ -326,3 +326,9 @@ body::before {
 #ornament-picker button:hover, #ornament-picker button[aria-pressed="true"] { border-color: currentColor; background: color-mix(in srgb, var(--foreground) 17%, transparent); }
 #ornament-picker button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 :root.recording #ornament-picker { display: none; }
+
+@media (max-width: 420px) {
+  #ornament-picker { max-width: calc(100vw - 16px); gap: 1px; padding: 4px 6px; }
+  #ornament-picker span { font-size: 8px; margin-right: 2px; }
+  #ornament-picker button { width: 27px; height: 31px; }
+}
